@@ -1,6 +1,6 @@
 function goToPage(pageNumber) {
   // ซ่อนทุกหน้าก่อน (หน้า 1 ถึง 5)
-  for (let i = 1; i <= 5; i++) {
+  for (let i = 1; i <= 6; i++) {
     const page = document.getElementById("page-" + i);
     if (page) {
       page.classList.add("hidden");
@@ -11,6 +11,10 @@ function goToPage(pageNumber) {
   const targetPage = document.getElementById("page-" + pageNumber);
   if (targetPage) {
     targetPage.classList.remove("hidden");
+  }
+    clearPage6Timers();
+  if (pageNumber === 6) {
+    startPage6Sequence();
   }
 }
 
@@ -184,3 +188,45 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+
+let page6Timers = [];
+
+function clearPage6Timers() {
+  page6Timers.forEach((id) => clearTimeout(id));
+  page6Timers = [];
+}
+
+function startPage6Sequence() {
+  clearPage6Timers();
+
+  const numEl = document.getElementById("countdown-number");
+  const textWrap = document.getElementById("hbd-floating-text");
+  if (!numEl || !textWrap) return;
+
+  textWrap.classList.add("hidden");
+  textWrap.classList.remove("floating-loop");
+  numEl.classList.remove("hidden");
+
+  const counts = ["5", "4", "3", "2", "1"];
+  counts.forEach((val, idx) => {
+    const t = setTimeout(() => {
+      numEl.textContent = val;
+      numEl.style.animation = "none";
+      void numEl.offsetWidth;
+      numEl.style.animation = "countPop 0.85s ease";
+    }, idx * 800);
+    page6Timers.push(t);
+  });
+
+  const revealTimer = setTimeout(() => {
+    numEl.classList.add("hidden");
+    textWrap.classList.remove("hidden");
+  }, counts.length * 800);
+
+  const floatLoopTimer = setTimeout(() => {
+    textWrap.classList.add("floating-loop");
+  }, counts.length * 800 + 2400);
+
+  page6Timers.push(revealTimer, floatLoopTimer);
+}

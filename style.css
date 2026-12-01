@@ -672,73 +672,45 @@ body::before {
     opacity: 1;
   }
 }
-
-/* หน้า 6: พลุในกล่อง + ตัวหนังสือลอยออกไปจนพ้นขอบบน */
-.hbd-stage.hbd-stage-dark {
-  position: relative;
-  min-height: 195px;
-  background: #050507;
-  border: 1.5px solid #262630;
-  overflow: hidden;
+/* หน้า 6: ลอยขึ้นจากด้านล่าง -> ค้างรับพลุ 3 วิ -> ลอยออกไปคนละทิศละทาง */
+.hbd-floating-wrap.rise-in {
+  animation: hbdRiseUpFromBottom 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.page6-fireworks-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 1;
+.hbd-floating-wrap.hold-fireworks {
+  transform: translateY(-8px) scale(1.03);
+  opacity: 1;
 }
 
-.hbd-floating-wrap {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.15rem;
+.hbd-floating-wrap.scatter-away {
+  animation: hbdScatterDirections 1.8s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
 }
 
-.hbd-floating-wrap.fly-away-out {
-  animation: hbdFlyAwayGone 4.2s ease-in forwards;
-}
-
-@keyframes hbdFlyAwayGone {
+@keyframes hbdRiseUpFromBottom {
   0% {
-    transform: translateY(20px) scale(0.96);
-    opacity: 1;
+    transform: translateY(115px) translateX(0px) rotate(0deg) scale(0.92);
+    opacity: 0;
   }
-  15% {
-    transform: translateY(0px) scale(1.02);
+  20% {
     opacity: 1;
-  }
-  75% {
-    opacity: 0.95;
   }
   100% {
-    transform: translateY(-190px) scale(0.92);
+    transform: translateY(-8px) translateX(0px) rotate(0deg) scale(1.03);
+    opacity: 1;
+  }
+}
+
+@keyframes hbdScatterDirections {
+  0% {
+    transform: translateY(-8px) translateX(0px) rotate(0deg) scale(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--exit-x, 120px), var(--exit-y, -150px))
+               rotate(var(--exit-rot, 24deg))
+               scale(0.82);
     opacity: 0;
   }
 }
 
-.page6-spark {
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  pointer-events: none;
-  animation: page6SparkBurst 0.85s ease-out forwards;
-}
-
-@keyframes page6SparkBurst {
-  0% {
-    transform: translate(0, 0) scale(1);
-    opacity: 1;
-  }
-  100% {
-    transform: translate(var(--px), var(--py)) scale(0.15);
-    opacity: 0;
-  }
-}
-
-
+  

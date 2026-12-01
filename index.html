@@ -7,15 +7,20 @@
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
+  <!-- เลเยอร์สำหรับพลุตอนเป่าเทียน -->
+  <div id="fireworks-layer" class="fireworks-layer" aria-hidden="true"></div>
+
   <!-- หน้าที่ 1: หน้าเปิด Happy Birthday -->
   <section id="page-1" class="card">
+    <div class="badge float-badge">🎈 Surprise Day</div>
     <h1>วันนี้วันอะไรเอ่ย!!!!</h1>
     <p class="subtitle">อยากรู้รีป่าวอันนี้คืออะไร กดปุ่มด้านล่างสิ</p>
-    <button type="button" onclick="goToPage(2)">ถัดไป</button>
+    <button type="button" class="pulse-btn" onclick="goToPage(2)">ถัดไป</button>
   </section>
 
   <!-- หน้าที่ 2: หน้าคำอวยพร -->
   <section id="page-2" class="card hidden">
+    <div class="sparkle-ribbon">✨ คำอวยพรพิเศษ ✨</div>
     <h2>วันเกิดยีนไงคะ🎉🎊🎂</h2>
     <p class="wish-text">
       สุขสันต์วันเกิดขอให้สุขภาพร่างกายแข็งแรงขอให้ปีนี้เป็นปีที่ดี
@@ -32,11 +37,13 @@
   <section id="page-3" class="card hidden">
     <h2>ปีที่22แล้ว
     สุขสันต์วันเกิด </h2>
-    <img
-      id="bday-photo"
-      src="IMG_0109.jpeg"
-      alt="รูปวันเกิด"
-    />
+    <div class="photo-frame tilt-frame">
+      <img
+        id="bday-photo"
+        src="IMG_0109.jpeg"
+        alt="รูปวันเกิด"
+      />
+    </div>
     <p class="caption">ใช้ชีวิตให้มีความสุขใครบอกtoxicก็ช่างแม่ง</p>
     <div class="btn-group">
       <button type="button" class="secondary-btn" onclick="goToPage(2)">ย้อนกลับ</button>
@@ -47,27 +54,46 @@
   </section>
 
   <!-- หน้าที่ 4: เป่าเทียนวันเกิด -->
-<section id="page-4" class="card hidden">
-  <h2>อธิษฐานแล้วเป่าเทียนเลย!</h2>
+  <section id="page-4" class="card hidden">
+    <h2>อธิษฐานแล้วเป่าเทียนเลย!</h2>
 
-  <!-- ตัวเค้กและเทียน -->
-  <div class="cake-box">
-    <div class="candle">
-      <div id="flame" class="flame"></div>
-      <div id="smoke" class="smoke hidden"></div>
+    <!-- ตัวเค้กและเทียน -->
+    <div class="cake-box">
+      <div class="candle">
+        <div id="flame" class="flame"></div>
+        <div id="smoke" class="smoke hidden"></div>
+      </div>
+      <div class="cake-top"></div>
+      <div class="cake-bottom"></div>
     </div>
-    <div class="cake-top"></div>
-    <div class="cake-bottom"></div>
-  </div>
 
-  <p id="candle-msg" class="wish-text">หลับตาอธิษฐานในใจ แล้วกดปุ่มเป่าเทียนนะ</p>
-  <button id="blow-btn" type="button" onclick="blowCandle()">เป่าเทียน</button>
+    <p id="candle-msg" class="wish-text">หลับตาอธิษฐานในใจ แล้วกดปุ่มเป่าเทียนนะ</p>
+    <button id="blow-btn" type="button" onclick="blowCandle()">เป่าเทียน</button>
 
-  <div class="btn-group">
-    <button type="button" class="secondary-btn" onclick="goToPage(3)">ย้อนกลับ</button>
-    <button type="button" class="secondary-btn" onclick="goToPage(1)">เริ่มใหม่</button>
-  </div>
-</section>
+    <!-- ข้อความอวยพร 4 บรรทัดที่ค่อย ๆ เลื่อนลงมาตอนเป่าเทียน -->
+    <div id="wish-lines" class="wish-lines hidden">
+      <p class="slide-line">ขอให้ยีนมีความสุขตลอดไป</p>
+      <p class="slide-line">ยิ้มได้เยอะ ๆ ในทุก ๆ วันเลยนะ</p>
+      <p class="slide-line">ขอให้เจอแต่เรื่องดี ๆ และคนดี ๆ</p>
+      <p class="slide-line">ขอให้สมหวังทุกอย่างที่ตั้งใจไว้</p>
+    </div>
+
+    <div class="btn-group">
+      <button type="button" class="secondary-btn" onclick="goToPage(3)">ย้อนกลับ</button>
+      <button type="button" onclick="goToPage(5)">ถัดไป</button>
+    </div>
+  </section>
+
+  <!-- หน้าที่ 5: หน้าปิดท้าย -->
+  <section id="page-5" class="card hidden">
+    <div class="heart-seal">🩵</div>
+    <h2>ปิดท้ายความทรงจำดี ๆ</h2>
+    <p class="closing-note">ด้วยรักจากแยม</p>
+    <div class="btn-group">
+      <button type="button" class="secondary-btn" onclick="goToPage(4)">ย้อนกลับ</button>
+      <button type="button" class="secondary-btn" onclick="goToPage(1)">เริ่มใหม่</button>
+    </div>
+  </section>
 
   <script src="./script.js"></script>
 </body>

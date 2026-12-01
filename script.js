@@ -188,13 +188,58 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
-
-
 let page6Timers = [];
+let page6FireworkInterval = null;
 
 function clearPage6Timers() {
   page6Timers.forEach((id) => clearTimeout(id));
   page6Timers = [];
+  if (page6FireworkInterval) {
+    clearInterval(page6FireworkInterval);
+    page6FireworkInterval = null;
+  }
+}
+
+function spawnPage6BurstNearText() {
+  const layer = document.getElementById("page6-fireworks");
+  const textWrap = document.getElementById("hbd-floating-text");
+  const stage = document.getElementById("countdown-stage");
+  if (!layer || !textWrap || !stage) return;
+
+  const stageRect = stage.getBoundingClientRect();
+  const textRect = textWrap.getBoundingClientRect();
+
+  // ตำแหน่งจุดระเบิดพลุรอบ ๆ ตัวหนังสือที่กำลังลอย
+  const cx =
+    textRect.left -
+    stageRect.left +
+    textRect.width * (0.2 + Math.random() * 0.6);
+  const cy =
+    textRect.top -
+    stageRect.top +
+    textRect.height * (0.2 + Math.random() * 0.6);
+
+  const colors = ["#ff69b4", "#ff9f1c", "#ffd166", "#7cc6fe", "#ff4d6d"];
+  const count = 14;
+
+  for (let i = 0; i < count; i++) {
+    const spark = document.createElement("span");
+    spark.className = "page6-spark";
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    spark.style.background = color;
+    spark.style.boxShadow = `0 0 8px ${color}`;
+
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+    const dist = 24 + Math.random() * 34;
+
+    spark.style.left = cx + "px";
+    spark.style.top = cy + "px";
+    spark.style.setProperty("--px", Math.cos(angle) * dist + "px");
+    spark.style.setProperty("--py", Math.sin(angle) * dist + "px");
+
+    layer.appendChild(spark);
+    setTimeout(() => spark.remove(), 900);
+  }
 }
 
 function startPage6Sequence() {
@@ -202,10 +247,12 @@ function startPage6Sequence() {
 
   const numEl = document.getElementById("countdown-number");
   const textWrap = document.getElementById("hbd-floating-text");
+  const layer = document.getElementById("page6-fireworks");
   if (!numEl || !textWrap) return;
 
+  if (layer) layer.innerHTML = "";
   textWrap.classList.add("hidden");
-  textWrap.classList.remove("floating-loop");
+  textWrap.classList.remove("fly-away-out");
   numEl.classList.remove("hidden");
 
   const counts = ["5", "4", "3", "2", "1"];
@@ -219,14 +266,29 @@ function startPage6Sequence() {
     page6Timers.push(t);
   });
 
-  const revealTimer = setTimeout(() => {
+  const flyDurationMs = 4200;
+
+  const revealAndFlyTimer = setTimeout(() => {
     numEl.classList.add("hidden");
     textWrap.classList.remove("hidden");
+    void textWrap.offsetWidth;
+    textWrap.classList.add("fly-away-out");
+
+    // เริ่มยิงพลุแตกตลอดเวลาที่ตัวหนังสือลอย
+    spawnPage6BurstNearText();
+    page6FireworkInterval = setInterval(spawnPage6BurstNearText, 360);
   }, counts.length * 800);
 
-  const floatLoopTimer = setTimeout(() => {
-    textWrap.classList.add("floating-loop");
-  }, counts.length * 800 + 2400);
+  // เมื่อตัวหนังสือลอยพ้นออกไปจนหมด ให้หยุดพลุ
+  const stopFireworksTimer = setTimeout(() => {
+    if (page6FireworkInterval) {
+      clearInterval(page6FireworkInterval);
+      page6FireworkInterval = null;
+    }
+    textWrap.classList.add("hidden");
+    textWrap.classList.remove("fly-away-out");
+  }, counts.length * 800 + flyDurationMs);
 
-  page6Timers.push(revealTimer, floatLoopTimer);
+  page6Timers.push(revealAndFlyTimer, stopFireworksTimer);
 }
+

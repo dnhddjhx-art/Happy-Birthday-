@@ -106,11 +106,11 @@
     </div>
   </section>
 
-   <!-- หน้าที่ 6: นับถอยหลัง 5-1 -> ลอยขึ้น -> พลุแตก -> กระจาย -->
+  <!-- หน้าที่ 6: นับถอยหลัง 5-1 -> ลอยขึ้น -> พลุแตก -> กระจาย -->
   <section id="page-6" class="card page6-dark hidden">
     <div id="countdown-stage" class="hbd-stage hbd-stage-dark">
       <div id="page6-fireworks" class="page6-fireworks-layer" aria-hidden="true"></div>
-      <div id="countdown-number" class="countdown-num countdown-num-dark">5</div>
+      
 
       <div id="hbd-floating-text" class="hbd-floating-wrap hidden">
         <div class="hbd-orange-flame" aria-hidden="true">🔥 🧡 🔥</div>
@@ -125,7 +125,25 @@
   
 
  
+  <!-- หน้าที่ 6: ตัวหนังสือค่อย ๆ ขึ้นทีละตัว + พลุรอบข้อความ -->
+  <section id="page-6" class="card page6-dark hidden">
+    <div id="countdown-stage" class="hbd-stage hbd-stage-dark">
+      <div id="page6-fireworks" class="page6-fireworks-layer" aria-hidden="true"></div>
+
+      <div id="hbd-floating-text" class="hbd-floating-wrap">
+        <div class="hbd-orange-flame" aria-hidden="true">🔥 🧡 🔥</div>
+        <div id="hbd-typewriter-text" class="hbd-main-words hbd-pink-flame-text"></div>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="secondary-btn" onclick="goToPage(5)">ย้อนกลับ</button>
+      <button type="button" class="secondary-btn" onclick="goToPage(1)">เริ่มใหม่</button>
+    </div>
+  </section>
 
   <script src="./script.js"></script>
+
+
+   
 </body>
 </html>

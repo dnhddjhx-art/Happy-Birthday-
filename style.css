@@ -671,3 +671,20 @@ body::before {
     opacity: 0;
   }
 }
+
+.hbd-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(8px) scale(0.85);
+  transition: opacity 0.22s ease, transform 0.25s ease;
+}
+
+.hbd-char.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+
+
+
+

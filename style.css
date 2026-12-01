@@ -408,5 +408,68 @@ button:active {
     transform: translateY(-2px);
   }
 }
+/* ตกแต่งพื้นหลังและกรอบขาวให้มีลูกเล่นชัดขึ้นแบบเขียนโค้ดล้วน */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(124, 198, 254, 0.35) 0 18px, transparent 19px),
+    radial-gradient(circle at 85% 18%, rgba(255, 255, 255, 0.65) 0 14px, transparent 15px),
+    radial-gradient(circle at 20% 82%, rgba(255, 255, 255, 0.55) 0 16px, transparent 17px),
+    radial-gradient(circle at 82% 78%, rgba(124, 198, 254, 0.32) 0 22px, transparent 23px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card {
+  background: linear-gradient(180deg, #ffffff 0%, #fff9fc 100%);
+  border: 2.5px solid transparent;
+  background-clip: padding-box;
+  box-shadow:
+    0 16px 34px rgba(214, 112, 156, 0.22),
+    0 0 0 2.5px #ff9ebb,
+    0 0 0 8px rgba(169, 214, 229, 0.35);
+}
+
+/* ป้ายริบบิ้นด้านบนกรอบขาว */
+.card::before {
+  content: "✦ HAPPY JEAN DAY ✦";
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  background: linear-gradient(90deg, #7cc6fe, #ff8fab);
+  padding: 0.25rem 0.9rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(124, 198, 254, 0.45);
+}
+
+/* ลูกเล่นมุมล่างขวาของการ์ด */
+.card::after {
+  content: "♡ 🩵 ♡";
+  position: absolute;
+  bottom: 10px;
+  right: 14px;
+  font-size: 0.85rem;
+  color: #f06292;
+  animation: cardPop 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes cardPop {
+  from {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  to {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
 
 

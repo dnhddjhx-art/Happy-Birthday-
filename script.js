@@ -290,5 +290,3 @@ function startPage6Sequence() {
   }, counts.length * 800 + flyDurationMs);
 
   page6Timers.push(revealAndFlyTimer, stopFireworksTimer);
-}
-

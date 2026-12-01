@@ -668,9 +668,77 @@ body::before {
   }
   100% {
     transform: scale(1.08) rotate(2deg);
+    
     opacity: 1;
   }
 }
 
+/* หน้า 6: พลุในกล่อง + ตัวหนังสือลอยออกไปจนพ้นขอบบน */
+.hbd-stage.hbd-stage-dark {
+  position: relative;
+  min-height: 195px;
+  background: #050507;
+  border: 1.5px solid #262630;
+  overflow: hidden;
+}
+
+.page6-fireworks-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.hbd-floating-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.hbd-floating-wrap.fly-away-out {
+  animation: hbdFlyAwayGone 4.2s ease-in forwards;
+}
+
+@keyframes hbdFlyAwayGone {
+  0% {
+    transform: translateY(20px) scale(0.96);
+    opacity: 1;
+  }
+  15% {
+    transform: translateY(0px) scale(1.02);
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-190px) scale(0.92);
+    opacity: 0;
+  }
+}
+
+.page6-spark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: page6SparkBurst 0.85s ease-out forwards;
+}
+
+@keyframes page6SparkBurst {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--px), var(--py)) scale(0.15);
+    opacity: 0;
+  }
+}
 
 

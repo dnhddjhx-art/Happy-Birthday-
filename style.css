@@ -434,7 +434,7 @@ body::before {
 
 /* ป้ายริบบิ้นด้านบนกรอบขาว */
 .card::before {
-  content: "✦ HAPPY JEAN DAY ✦";
+  content: "✦content: "✦✨ HAPPY YINMY DAY✨ ✦"; ✦";
   position: absolute;
   top: -13px;
   left: 50%;

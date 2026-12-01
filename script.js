@@ -188,6 +188,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
+
+
 let page6Timers = [];
 let page6FireworkInterval = null;
 
@@ -209,77 +211,88 @@ function spawnPage6BurstNearText() {
   const stageRect = stage.getBoundingClientRect();
   const textRect = textWrap.getBoundingClientRect();
 
-  const cx =
-    textRect.left -
-    stageRect.left +
-    textRect.width * (0.2 + Math.random() * 0.6);
-  const cy =
-    textRect.top -
-    stageRect.top +
-    textRect.height * (0.2 + Math.random() * 0.6);
+  // ยิงพลุหลายจุดรอบกล่องข้อความและบนหน้าจอให้แตกกระจายเยอะขึ้น
+  const burstCount = 4;
+  const colors = ["#ff69b4", "#ff9f1c", "#ffd166", "#7cc6fe", "#ff4d6d", "#c77dff", "#80ffdb"];
 
-  const colors = ["#ff69b4", "#ff9f1c", "#ffd166", "#7cc6fe", "#ff4d6d"];
-  const count = 14;
+  for (let b = 0; b < burstCount; b++) {
+    const cx =
+      textRect.left -
+      stageRect.left +
+      textRect.width * (0.05 + Math.random() * 0.9);
+    const cy =
+      textRect.top -
+      stageRect.top +
+      textRect.height * (-0.35 + Math.random() * 1.7);
 
-  for (let i = 0; i < count; i++) {
-    const spark = document.createElement("span");
-    spark.className = "page6-spark";
-    const color = colors[Math.floor(Math.random() * colors.length)];
-    spark.style.background = color;
-    spark.style.boxShadow = `0 0 8px ${color}`;
+    const particleCount = 26;
 
-    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
-    const dist = 24 + Math.random() * 34;
+    for (let i = 0; i < particleCount; i++) {
+      const spark = document.createElement("span");
+      spark.className = "page6-spark";
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const size = 6 + Math.random() * 6;
 
-    spark.style.left = cx + "px";
-    spark.style.top = cy + "px";
-    spark.style.setProperty("--px", Math.cos(angle) * dist + "px");
-    spark.style.setProperty("--py", Math.sin(angle) * dist + "px");
+      spark.style.width = size + "px";
+      spark.style.height = size + "px";
+      spark.style.background = color;
+      spark.style.boxShadow = `0 0 10px ${color}, 0 0 18px ${color}`;
 
-    layer.appendChild(spark);
-    setTimeout(() => spark.remove(), 900);
+      const angle = (Math.PI * 2 * i) / particleCount + (Math.random() - 0.5) * 0.4;
+      const dist = 35 + Math.random() * 75;
+
+      spark.style.left = cx + "px";
+      spark.style.top = cy + "px";
+      spark.style.setProperty("--px", Math.cos(angle) * dist + "px");
+      spark.style.setProperty("--py", Math.sin(angle) * dist + "px");
+
+      layer.appendChild(spark);
+      setTimeout(() => spark.remove(), 1100);
+    }
   }
 }
 
 function startPage6Sequence() {
   clearPage6Timers();
 
-  const numEl = document.getElementById("countdown-number");
   const textWrap = document.getElementById("hbd-floating-text");
+  const typeTarget = document.getElementById("hbd-typewriter-text");
   const layer = document.getElementById("page6-fireworks");
-  if (!numEl || !textWrap) return;
+  if (!textWrap || !typeTarget) return;
+
+  const fullMessage = "Happy Birthday to YINMY";
+  const charDelayMs = 120;
 
   if (layer) layer.innerHTML = "";
-  textWrap.classList.add("hidden");
-  numEl.classList.remove("hidden");
+  typeTarget.innerHTML = "";
+  textWrap.classList.remove("hidden");
 
-  const counts = ["5", "4", "3", "2", "1"];
-  counts.forEach((val, idx) => {
-    const t = setTimeout(() => {
-      numEl.textContent = val;
-      numEl.style.animation = "none";
-      void numEl.offsetWidth;
-      numEl.style.animation = "countPop 0.85s ease";
-    }, idx * 800);
-    page6Timers.push(t);
+  // สร้างแต่ละตัวอักษรเป็น span แล้วค่อย ๆ เผยทีละตัว
+  const chars = Array.from(fullMessage);
+  chars.forEach((ch, idx) => {
+    const span = document.createElement("span");
+    span.className = "hbd-char";
+    span.textContent = ch === " " ? "\u00A0" : ch;
+    typeTarget.appendChild(span);
+
+    const showTimer = setTimeout(() => {
+      span.classList.add("visible");
+    }, idx * charDelayMs);
+    page6Timers.push(showTimer);
   });
 
-  const flyDurationMs = 3600;
+  const totalTypingMs = chars.length * charDelayMs;
 
-  const revealTimer = setTimeout(() => {
-    numEl.classList.add("hidden");
-    textWrap.classList.remove("hidden");
-
-    spawnPage6BurstNearText();
-    page6FireworkInterval = setInterval(spawnPage6BurstNearText, 360);
-  }, counts.length * 800);
+  // จุดพลุชุดใหญ่ตั้งแต่เริ่มเผยตัวหนังสือและรัวต่อเนื่องให้แตกเยอะ ๆ
+  spawnPage6BurstNearText();
+  page6FireworkInterval = setInterval(spawnPage6BurstNearText, 240);
 
   const stopFireworksTimer = setTimeout(() => {
     if (page6FireworkInterval) {
       clearInterval(page6FireworkInterval);
       page6FireworkInterval = null;
     }
-  }, counts.length * 800 + flyDurationMs);
+  }, totalTypingMs + 4500);
 
-  page6Timers.push(revealTimer, stopFireworksTimer);
+  page6Timers.push(stopFireworksTimer);
 }

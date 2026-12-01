@@ -290,3 +290,41 @@ function startPage6Sequence() {
   }, counts.length * 800 + flyDurationMs);
 
   page6Timers.push(revealAndFlyTimer, stopFireworksTimer);
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const targetText = "Happy Yinmy Day";
+
+  // 1) ลองหา element ที่มีข้อความเดิม "for jean" หรือ "Jean" ก่อน
+  const candidates = document.querySelectorAll("div, span, p, a, h1, h2, h3, h4, badge");
+  let replaced = false;
+
+  candidates.forEach((el) => {
+    // ข้าม element ที่มีลูกซ้อนเยอะเกินไป เพื่อไม่ให้ทับทั้งหน้า
+    if (el.children.length === 0 && /for jean|jean/i.test(el.textContent)) {
+      el.textContent = targetText;
+      replaced = true;
+    }
+  });
+
+  // 2) ถ้ายังไม่เจอเลย ให้สร้างป้าย Happy Day ไว้ด้านบนสุดของการ์ดที่แสดงอยู่
+  if (!replaced) {
+    const activeCard = document.querySelector(".card:not(.hidden)") || document.querySelector(".card");
+    if (activeCard && !document.getElementById("custom-happy-day-badge")) {
+      const badge = document.createElement("div");
+      badge.id = "custom-happy-day-badge";
+      badge.textContent = targetText;
+      badge.style.cssText = [
+        "display: inline-block",
+        "padding: 6px 16px",
+        "margin-bottom: 10px",
+        "border-radius: 999px",
+        "font-size: 0.9rem",
+        "font-weight: 600",
+        "color: #ffffff",
+        "background: linear-gradient(90deg, #ff8fab, #7cc6fe)"
+      ].join(";");
+      activeCard.prepend(badge);
+    }
+  }
+});

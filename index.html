@@ -104,11 +104,29 @@
     <p class="closing-note">ด้วยรักจากแยม</p>
     <p class="closing-note">บาบาชูบาชุ้</p>
     <p class="closing-note">🎉🎉🎉🎉🎉</p>
-    <div class="btn-group">
+        <div class="btn-group">
       <button type="button" class="secondary-btn" onclick="goToPage(4)">ย้อนกลับ</button>
+      <button type="button" class="primary-btn" onclick="goToPage(6)">ถัดไป</button>
+    </div>
+  </section>
+    <!-- หน้าที่ 6: นับถอยหลัง 5 4 3 2 1 แล้วลอยคำอวยพรพร้อมหัวใจเล็ก ๆ -->
+  <section id="page-6" class="card hidden">
+    <div id="countdown-stage" class="hbd-stage">
+      <div id="countdown-number" class="countdown-num">5</div>
+
+      <div id="hbd-floating-text" class="hbd-floating-wrap hidden">
+        <div class="hbd-mini-hearts" aria-hidden="true">♡ 🩵 ♡</div>
+        <div class="hbd-main-words">แฮปปีเบิร์ทเดย์ทูยีน</div>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <button type="button" class="secondary-btn" onclick="goToPage(5)">ย้อนกลับ</button>
+      <button type="button" class="secondary-btn" onclick="startPage6Sequence()">เล่นซ้ำ</button>
       <button type="button" class="secondary-btn" onclick="goToPage(1)">เริ่มใหม่</button>
     </div>
   </section>
+  
 
   <script src="./script.js"></script>
 </body>

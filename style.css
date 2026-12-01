@@ -622,4 +622,55 @@ body::before {
   }
 }
 
+/* หน้า 6 โทนสีดำ + ตัวหนังสือชมพู + ไฟสีส้มลอยพร้อมกัน */
+.card.page6-dark {
+  background: #0d0d10;
+  color: #ffffff;
+  border-color: #2b2b35;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+}
+
+.hbd-stage.hbd-stage-dark {
+  min-height: 185px;
+  background: #050507;
+  border: 1.5px solid #262630;
+}
+
+.countdown-num.countdown-num-dark {
+  color: #ff69b4;
+  text-shadow: 0 0 18px rgba(255, 105, 180, 0.55);
+}
+
+.hbd-orange-flame {
+  font-size: 1.15rem;
+  letter-spacing: 0.25rem;
+  line-height: 1;
+  margin-bottom: 0.15rem;
+  filter: drop-shadow(0 0 8px rgba(255, 120, 20, 0.95))
+          drop-shadow(0 -4px 12px rgba(255, 85, 0, 0.75));
+  animation: orangeFlameFlicker 0.45s ease-in-out infinite alternate;
+}
+
+.hbd-main-words.hbd-pink-flame-text {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #ff69b4;
+  text-shadow: 0 0 12px rgba(255, 105, 180, 0.65),
+               0 -4px 14px rgba(255, 125, 30, 0.45);
+  padding: 0 0.5rem;
+  text-align: center;
+}
+
+@keyframes orangeFlameFlicker {
+  0% {
+    transform: scale(0.96) rotate(-2deg);
+    opacity: 0.92;
+  }
+  100% {
+    transform: scale(1.08) rotate(2deg);
+    opacity: 1;
+  }
+}
+
+
 

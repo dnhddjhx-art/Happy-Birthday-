@@ -522,6 +522,103 @@ body::before {
   }
   100% {
     transform: scale(1) rotate(0deg);
+    
+  }
+}
+/* หน้า 6: นับถอยหลัง + หัวใจเล็ก ๆ ด้านบน + ตัวหนังสือลอย */
+.hbd-stage {
+  position: relative;
+  min-height: 175px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fff7fb 0%, #eef8ff 100%);
+  border: 1.5px solid #ffd1e3;
+  margin: 0.4rem 0 0.75rem;
+}
+
+.countdown-num {
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: #f06292;
+  text-shadow: 0 6px 16px rgba(240, 98, 146, 0.25);
+  animation: countPop 0.85s ease;
+}
+
+@keyframes countPop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+}
+
+.hbd-floating-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  animation: hbdRiseAndFloat 3.6s ease-in-out forwards;
+}
+
+.hbd-floating-wrap.floating-loop {
+  animation: hbdGentleDrift 2.8s ease-in-out infinite alternate;
+}
+
+.hbd-mini-hearts {
+  font-size: 0.95rem;
+  letter-spacing: 0.25rem;
+  color: #ff6b9d;
+  animation: miniHeartBeat 1.3s ease-in-out infinite;
+}
+
+.hbd-main-words {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #2b6cb0;
+  text-shadow: 0 4px 12px rgba(124, 198, 254, 0.45);
+  padding: 0 0.5rem;
+  text-align: center;
+}
+
+@keyframes hbdRiseAndFloat {
+  0% {
+    transform: translateY(36px) scale(0.92);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-16px) scale(1.03);
+    opacity: 1;
+  }
+}
+
+@keyframes hbdGentleDrift {
+  0% {
+    transform: translateY(-16px) translateX(-4px) scale(1.02);
+  }
+  100% {
+    transform: translateY(-26px) translateX(4px) scale(1.05);
+  }
+}
+
+@keyframes miniHeartBeat {
+  0%, 100% {
+    transform: scale(0.95);
+  }
+  50% {
+    transform: scale(1.15);
   }
 }
 

@@ -149,4 +149,38 @@ function celebrateActiveCard() {
   activeCard.classList.remove("celebrate");
   void activeCard.offsetWidth;
   activeCard.classList.add("celebrate");
+}function burstHeartSpark(x, y) {
+  const layer = document.getElementById("fireworks-layer");
+  if (!layer) return;
+
+  const symbols = ["🩵", "✨", "🩷", "🎉"];
+  for (let i = 0; i < 8; i++) {
+    const el = document.createElement("span");
+    el.className = "firework-spark";
+    el.textContent = symbols[i % symbols.length];
+    el.style.background = "transparent";
+    el.style.width = "auto";
+    el.style.height = "auto";
+    el.style.fontSize = "1rem";
+
+    const angle = (Math.PI * 2 * i) / 8;
+    const dist = 42 + Math.random() * 38;
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+    el.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+    el.style.setProperty("--dy", Math.sin(angle) * dist + "px");
+
+    layer.appendChild(el);
+    setTimeout(() => el.remove(), 1000);
+  }
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  const closingNote = document.querySelector(".closing-note");
+  if (closingNote) {
+    closingNote.style.cursor = "pointer";
+    closingNote.addEventListener("click", (e) => {
+      burstHeartSpark(e.clientX, e.clientY);
+    });
+  }
+});

@@ -1,14 +1,13 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy Birthday!</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-    <!-- เลเยอร์ลูกโป่ง/หัวใจพาสเทลลอยบนฉากหลัง -->
+  <!-- เลเยอร์ลูกโป่ง/หัวใจพาสเทลลอยบนฉากหลัง -->
   <div id="floating-layer" class="floating-layer" aria-hidden="true"></div>
   <!-- เลเยอร์สำหรับพลุตอนเป่าเทียน -->
   <div id="fireworks-layer" class="fireworks-layer" aria-hidden="true"></div>
@@ -38,8 +37,7 @@
 
   <!-- หน้าที่ 3: หน้าแสดงรูปภาพ -->
   <section id="page-3" class="card hidden">
-    <h2>ปีที่22แล้ว
-    สุขสันต์วันเกิด </h2>
+    <h2>ปีที่22แล้ว สุขสันต์วันเกิด</h2>
     <div class="photo-frame tilt-frame">
       <img
         id="bday-photo"
@@ -50,8 +48,6 @@
     <p class="caption">ใช้ชีวิตให้มีความสุขใครบอกtoxicก็ช่างแม่ง</p>
     <div class="btn-group">
       <button type="button" class="secondary-btn" onclick="goToPage(2)">ย้อนกลับ</button>
-      <!-- ปุ่มนี้เตรียมไว้สำหรับไปหน้าที่ 4 -->
-      <!-- มุมนเทยมเวส เทรม เบทน ทท 4 -->
       <button type="button" onclick="goToPage(4)">ถัดไป</button>
     </div>
   </section>
@@ -73,18 +69,17 @@
     <p id="candle-msg" class="wish-text">หลับตาอธิษฐานในใจ แล้วกดปุ่มเป่าเทียนนะ</p>
     <button id="blow-btn" type="button" onclick="blowCandle()">เป่าเทียน</button>
 
-    <!-- ข้อความอวยพร 4 บรรทัดที่ค่อย ๆ เลื่อนลงมาตอนเป่าเทียน -->
+    <!-- ข้อความอวยพรที่ค่อย ๆ เลื่อนลงมาตอนเป่าเทียน -->
     <div id="wish-lines" class="wish-lines hidden">
       <p class="slide-line">ขอให้ยีนมีความสุขตลอดไป</p>
       <p class="slide-line">ขอให้ยีนยิ้มได้เยอะ ๆ ในทุก ๆวัน</p>
       <p class="slide-line">ขอให้ยีนเจอแต่เรื่องดี ๆ และคนดี ๆ</p>
       <p class="slide-line">ขอให้ยีนสมหวังทุกอย่างที่ตั้งใจไว้</p>
-       <p class="slide-line">ขอให้ยีนฝึกงานอย่างราบรื่น </p>
-     <p class="slide-line">ขอให้ยีนสุขภาพ ร่างกายที่แข็งแรง</p>
-       <p class="slide-line">ขอให้ยีนรวยๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆ</p>
-       <p class="slide-line">ขอให้ยีนมี!!แฟน!!!!!!!!!!!!!!!</p>
+      <p class="slide-line">ขอให้ยีนฝึกงานอย่างราบรื่น</p>
+      <p class="slide-line">ขอให้ยีนสุขภาพ ร่างกายที่แข็งแรง</p>
+      <p class="slide-line">ขอให้ยีนรวยๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆ</p>
+      <p class="slide-line">ขอให้ยีนมี!!แฟน!!!!!!!!!!!!!!!</p>
       <p class="slide-line">ปล.จากคนที่เขียนโค้ดเก่งที่สุด!แยมเอง!!!!</p>
-      
     </div>
 
     <div class="btn-group">
@@ -97,7 +92,7 @@
   <section id="page-5" class="card hidden">
     <div class="heart-seal">🩵</div>
     <h2>สุดท้ายนี้คือ!!!!!</h2>
-       <div class="mini-gallery">
+    <div class="mini-gallery">
       <img src="058AAB40-B57F-4AB5-BC4A-7CF6CA8DE05A.jpeg" alt="รูปเล็ก 1" class="mini-photo mini-1" />
       <img src="5A330774-7091-4EBC-8013-AF6594FEA9FD.jpeg" alt="รูปเล็ก 2" class="mini-photo mini-2" />
       <img src="5F9D4CB7-36BA-4C2A-869F-39383A68EAD0.jpeg" alt="รูปเล็ก 3" class="mini-photo mini-3" />
@@ -105,12 +100,13 @@
     <p class="closing-note">ด้วยรักจากแยม</p>
     <p class="closing-note">บาบาชูบาชุ้</p>
     <p class="closing-note">🎉🎉🎉🎉🎉</p>
-        <div class="btn-group">
+    <div class="btn-group">
       <button type="button" class="secondary-btn" onclick="goToPage(4)">ย้อนกลับ</button>
       <button type="button" class="primary-btn" onclick="goToPage(6)">ถัดไป</button>
     </div>
   </section>
-        <!-- หน้าที่ 6: นับถอยหลัง 5-1 -> ลอยขึ้น -> พลุแตก 3 วิ -> กระจายคนละทิศละทาง -->
+
+  <!-- หน้าที่ 6: นับถอยหลัง 5-1 -> ลอยขึ้น -> พลุแตก -> กระจาย -->
   <section id="page-6" class="card page6-dark hidden">
     <div id="countdown-stage" class="hbd-stage hbd-stage-dark">
       <div id="page6-fireworks" class="page6-fireworks-layer" aria-hidden="true"></div>

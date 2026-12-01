@@ -471,5 +471,58 @@ body::before {
     opacity: 1;
   }
 }
+/* เลเยอร์ลูกเล่นลอยบนฉากหลัง */
+.floating-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.floating-item {
+  position: fixed;
+  bottom: -40px;
+  font-size: 1.15rem;
+  opacity: 0;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-108vh) translateX(18px) rotate(12deg) scale(1.05);
+    opacity: 0;
+  }
+}
+
+/* แอนิเมชันการ์ดเด้งรับตอนเป่าเทียน */
+.card.celebrate {
+  animation: cardCelebrate 0.55s ease;
+}
+
+@keyframes cardCelebrate {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.03) rotate(-0.8deg);
+  }
+  70% {
+    transform: scale(0.99) rotate(0.8deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
 
 

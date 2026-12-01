@@ -102,6 +102,7 @@ function blowCandle() {
     triggerFireworks();
     showWishLines();
     isBlown = true;
+        celebrateActiveCard();
   } else {
     // จุดไฟใหม่และซ่อนข้อความที่เลื่อนลงมา
     flame.classList.remove("hidden");
@@ -111,4 +112,41 @@ function blowCandle() {
     hideWishLines();
     isBlown = false;
   }
+}
+const floatingSymbols = ["🩵", "🩷", "✨", "🎈", "♡"];
+
+function spawnFloatingItem() {
+  const layer = document.getElementById("floating-layer");
+  if (!layer) return;
+
+  const item = document.createElement("span");
+  item.className = "floating-item";
+  item.textContent =
+    floatingSymbols[Math.floor(Math.random() * floatingSymbols.length)];
+
+  const leftPercent = 6 + Math.random() * 88;
+  const duration = 5.5 + Math.random() * 4.5;
+  const size = 0.95 + Math.random() * 0.65;
+
+  item.style.left = leftPercent + "%";
+  item.style.fontSize = size + "rem";
+  item.style.animationDuration = duration + "s";
+
+  layer.appendChild(item);
+
+  setTimeout(() => {
+    item.remove();
+  }, duration * 1000 + 200);
+}
+
+// เริ่มปล่อยลูกเล่นลอยเบา ๆ ทุก ~1.3 วินาที
+setInterval(spawnFloatingItem, 1300);
+
+function celebrateActiveCard() {
+  const activeCard = document.querySelector(".card:not(.hidden)");
+  if (!activeCard) return;
+
+  activeCard.classList.remove("celebrate");
+  void activeCard.offsetWidth;
+  activeCard.classList.add("celebrate");
 }

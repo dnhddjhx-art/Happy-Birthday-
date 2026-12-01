@@ -366,5 +366,47 @@ button:active {
   transform: scale(1.08) rotate(0deg);
   z-index: 2;
 }
+/* ตกแต่งกรอบขาวให้มีลูกเล่นน่ารัก ๆ และคำมุมการ์ด */
+.card {
+  border: 2px solid #ffc2d9;
+  box-shadow:
+    0 14px 32px rgba(214, 112, 156, 0.2),
+    0 0 0 6px rgba(255, 255, 255, 0.45);
+}
+
+.card::before {
+  content: "for jean ♡";
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #f06292;
+  background: #fff0f6;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+}
+
+.card::after {
+  content: "✦ ✦";
+  position: absolute;
+  bottom: 10px;
+  left: 14px;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  color: #7cc6fe;
+  animation: cardSparkle 2s ease-in-out infinite alternate;
+}
+
+@keyframes cardSparkle {
+  from {
+    opacity: 0.45;
+    transform: translateY(0px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
 
 

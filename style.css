@@ -686,5 +686,23 @@ body::before {
 
 
 
+.hbd-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(10px) scale(0.75);
+  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hbd-char.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.page6-spark {
+  animation: burstSpark 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+
+
 
 

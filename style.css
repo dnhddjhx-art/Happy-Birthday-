@@ -331,4 +331,40 @@ button:active {
     opacity: 0;
     transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(0.2);
   }
+}/* รูปเล็ก 3 รูปในหน้า 5 */
+.mini-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin: 0.75rem 0 0.4rem;
 }
+
+.mini-photo {
+  width: 100%;
+  height: 78px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid #bae6fd;
+  box-shadow: 0 6px 14px rgba(90, 169, 230, 0.2);
+  transition: transform 0.25s ease;
+}
+
+.mini-1 {
+  transform: rotate(-3deg);
+}
+
+.mini-2 {
+  transform: translateY(-4px);
+}
+
+.mini-3 {
+  transform: rotate(3deg);
+}
+
+.mini-photo:hover,
+.mini-photo:active {
+  transform: scale(1.08) rotate(0deg);
+  z-index: 2;
+}
+
+
